@@ -1,19 +1,21 @@
 package loops.For;
-import java.util.*;
-public class DigitProduct{
+
+import java.util.Scanner;
+
+public class DigitProduct {
     public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.print("Enter Your Number : ");
-        int n=r.nextInt();
-        int original=n;
-        int count=1;
-        for( ; n>0;n=n/10){
-            int digit=n%10;
-           count=count*digit;
-            
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
+
+        long value = Math.abs((long) n);
+        long product = 1;
+        for (boolean firstPass = true; firstPass || value > 0; value /= 10) {
+            firstPass = false;
+            int digit = (int) (value % 10);
+            product *= digit;
         }
-        System.out.println("Digit Product for "+original+" is : "+count);
-        r.close();
+        System.out.println("Digit product = " + product);
     }
-    
 }

@@ -6,10 +6,10 @@ public class DivisibleBy5{
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
         int count=0;
-        for(int i=5;i<=n;i=i+5){
+        for(long i=5;i<=n;i=i+5){
             count=count+1;
         }
-        System.out.println("the number is divible by 5 ,  "+count+" times.");
+        System.out.println("Multiples of 5 up to the input occur  "+count+" times.");
         r.close();
     }
     

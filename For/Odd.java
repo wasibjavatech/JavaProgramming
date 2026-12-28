@@ -7,7 +7,7 @@ public class Odd {
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
         System.out.println("=========================================");
-        for(int i=1;i<=n;i=i+2){
+        for(long i=1;i<=n;i=i+2){
             System.out.println(i);
             
         }

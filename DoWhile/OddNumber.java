@@ -1,17 +1,20 @@
 package loops.DoWhile;
-import java.util.*;
+
+import java.util.Scanner;
+
 public class OddNumber {
     public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.println("Enter Any Number : ");
-        int n=r.nextInt();
-        int i=1;
-        do{
-            System.out.println(n);
-            i=i+2;
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
 
-        }while(i<=n);
-        r.close();
+        long i = 1;
+        if (i <= n) {
+            do {
+                System.out.println(i);
+                i += 2;
+            } while (i <= n);
+        }
     }
-    
 }

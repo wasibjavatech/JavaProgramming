@@ -1,24 +1,21 @@
 package loops.DoWhile;
-import java.util.*;
+
+import java.util.Scanner;
+
 public class FirstLastSum {
     public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.println("Enter Your Number : ");
-        int n=r.nextInt();
-        int First=0;
-        int Last=n%10;
-        do{
-            First=n%10;
-            n=n/10;
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
 
-
-        }while(n>0);
-        System.out.println("==============================================================");
-        System.out.println("First Digit is : "+First);
-        System.out.println("Last Digit is : "+Last);
-        System.out.println("Sum Of First And Last Digit is : "+(First+Last));
-        System.out.println("==============================================================");
-        r.close();
+        long value = Math.abs((long) n);
+        int first = 0, last = (int) (value % 10);
+        do {
+            int digit = (int) (value % 10);
+            first = digit;
+            value /= 10;
+        } while (value > 0);
+        System.out.println("First = " + first + ", last = " + last + ", sum = " + (first + last));
     }
-    
 }

@@ -9,7 +9,7 @@ public class Table {
         System.out.println("=====================================================");
         int i=1;
         do{
-            System.out.println(n+"*"+i+" = "+(n*i));
+            System.out.println(n+"*"+i+" = "+((long) n * i));
             i++;
 
         }while(i<=10);

@@ -6,13 +6,13 @@ public class DivisibleByBoth3and5{
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
         int count=0;
-        for(int i=1;i<=n;i++){
+        for(long i=1;i<=n;i++){
             if(i%3==0 && i%5==0){
                 count=count+1;
             }
             
         }
-        System.out.println("the number is divible by "+count+" times.");
+        System.out.println("Multiples of 15 up to the input occur "+count+" times.");
         r.close();
     }
     

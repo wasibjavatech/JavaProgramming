@@ -7,7 +7,7 @@ public class Even {
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
         System.out.println("=========================================");
-        for(int i=2;i<=n;i=i+2){
+        for(long i=2;i<=n;i=i+2){
             System.out.println(i);
             
         }

@@ -6,20 +6,16 @@ public class PrimeNumber{
         System.out.println("=========================================");
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
-        for(int i=1;i<=n;i++){
-            int count=0;
-        for(int j=1;j<=i;j++){
-            if(i%j==0){
-                count++;
-
+        for (long candidate = 2; candidate <= n; candidate++) {
+            boolean prime = true;
+            for (long factor = 2; factor <= candidate / factor; factor++) {
+                if (candidate % factor == 0) {
+                    prime = false;
+                    break;
+                }
             }
-            }
-            if(count==2){
-                System.out.println(i);
+            if (prime) System.out.println(candidate);
         }
-    }
-        System.out.println("=========================================");
         r.close();
     }
-    
 }

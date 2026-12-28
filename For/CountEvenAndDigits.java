@@ -1,25 +1,22 @@
 package loops.For;
-import java.util.*;
-public class CountEvenAndDigits{
-    public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.println("Enter Your Number : ");
-        int n=r.nextInt();
-        int countEven=0;
-        int countOdd=0;
-        for( ;n>0;n/=10){
-            int digit=n%10;
-            if(digit%2==0){
-                countEven++;
-            }else{
-                countOdd++;
-            }
-            
-        }
-        System.out.println("Total Even digits is : "+countEven);
-        System.out.println("Total Odd digits is : "+countOdd);
 
-        r.close();
+import java.util.Scanner;
+
+public class CountEvenAndDigits {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
+
+        long value = Math.abs((long) n);
+        int even = 0, odd = 0;
+        for (boolean firstPass = true; firstPass || value > 0; value /= 10) {
+            firstPass = false;
+            int digit = (int) (value % 10);
+            if (digit % 2 == 0) even++;
+            else odd++;
+        }
+        System.out.println("Even = " + even + ", odd = " + odd);
     }
-    
 }

@@ -5,7 +5,7 @@ public class PrintLastNum {
         Scanner r=new Scanner(System.in);
         System.out.println("Enter Your Number : ");
         int n=r.nextInt();
-        int lastnumber=n%10;
+        int lastnumber=Math.abs(n%10);
         System.out.println("Last Number is : "+lastnumber);
 
 

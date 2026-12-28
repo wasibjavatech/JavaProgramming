@@ -1,27 +1,24 @@
 package loops.For;
-import java.util.*;
+
+import java.util.Scanner;
 
 public class ArmstrongNumber {
     public static void main(String[] args) {
-        Scanner r = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
 
-        System.out.print("Enter Your Number : ");
-        int n = r.nextInt();
-
-        int original = n;
-        int sum = 0;
-
-        for (; n > 0; n /= 10) {
-            int digit = n % 10;
-            sum = sum + (int)Math.pow(digit, 3);
+        int digits = Integer.toString(n).length();
+        long sum = 0;
+        for (int value = n; value > 0; value /= 10) {
+            int digit = value % 10;
+            long power = 1;
+            for (int i = 0; i < digits; i++) {
+                power *= digit;
+            }
+            sum += power;
         }
-
-        if (sum == original) {
-            System.out.println("Armstrong Number");
-        } else {
-            System.out.println("Not an Armstrong Number");
-        }
-
-        r.close();
+        System.out.println(sum == n ? "Armstrong Number" : "Not an Armstrong Number");
     }
 }

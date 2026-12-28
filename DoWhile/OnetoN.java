@@ -1,17 +1,20 @@
 package loops.DoWhile;
-import java.util.*;
+
+import java.util.Scanner;
+
 public class OnetoN {
     public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.println("Enter your number : ");
-        int n=r.nextInt();
-        int i=1;
-        do{
-            System.out.println(i);
-            i++;
+        Scanner input = new Scanner(System.in);
+        System.out.println("Enter an integer");
+        int n = input.nextInt();
+        input.close();
 
-        }while(i<=n);
-     
-        r.close();
+        long i = 1;
+        if (i <= n) {
+            do {
+                System.out.println(i);
+                i++;
+            } while (i <= n);
+        }
     }
 }

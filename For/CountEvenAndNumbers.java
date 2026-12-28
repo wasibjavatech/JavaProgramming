@@ -8,7 +8,7 @@ public class CountEvenAndNumbers {
         int original=n;
         int countEven=0;
         int countOdd=0;
-        for(int i=1;i<=n;i++){
+        for(long i=1;i<=n;i++){
             if(i%2==0){
                 countEven+=1;
             }else{

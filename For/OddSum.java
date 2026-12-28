@@ -6,9 +6,9 @@ public class OddSum {
         System.out.println("=========================================");
         System.out.print("Enter Your Number : ");
         int n=r.nextInt();
-        int sum=0;
+        long sum=0;
         System.out.println("=========================================");
-        for(int i=1;i<=n;i=i+2){
+        for(long i=1;i<=n;i=i+2){
             sum=sum+i;
         }
         System.out.println("Sum of Odd Numbers : "+sum);
