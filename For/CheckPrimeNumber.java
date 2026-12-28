@@ -1,24 +1,20 @@
 package loops.For;
-import java.util.*;
-public class CheckPrimeNumber{
-    public static void main(String[] args) {
-        Scanner r=new Scanner(System.in);
-        System.out.println("=========================================");
-        System.out.print("Enter Your Number : ");
-        int n=r.nextInt();
-        int count=0;
-        for(int i=1;i<=n;i++){
-            if(n%i==0){
-                count++;
-            }
+
+import java.util.Scanner;
+
+public class CheckPrimeNumber {
+    static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i <= n / i; i++) {
+            if (n % i == 0) return false;
         }
-        if(count==2){
-            System.out.println("Prime Number...!");
-        }else{
-            System.out.println("Not Prime ");
-        }
-        System.out.println("=========================================");
-        r.close();
+        return true;
     }
-    
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Enter an integer: ");
+        System.out.println(isPrime(input.nextInt()) ? "Prime Number" : "Not Prime");
+        input.close();
+    }
 }
