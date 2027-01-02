@@ -3,6 +3,12 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
+def matches(actual, expected):
+    if expected.isdigit():
+        return actual.split()[-1:] == [expected]
+    return actual == expected or actual.endswith("\n" + expected) or actual.endswith(": " + expected)
+
+
 cases = [
     ("For.DigitCount", 100, "3"),
     ("For.SmallestDigit", 0, "0"),
@@ -36,6 +42,6 @@ with TemporaryDirectory() as out:
         result = run(["java", "-cp", out, "loops." + name], input=str(number) + "\n",
                      text=True, capture_output=True, check=True, timeout=5)
         actual = result.stdout.strip().replace("\r\n", "\n")
-        if not actual.endswith(expected) or (expected.isdigit() and actual.split()[-1] != expected):
+        if not matches(actual, expected):
             raise AssertionError((name, number, expected, actual))
     print(f"{len(sources)} sources compiled, {len(cases)} checks passed")
